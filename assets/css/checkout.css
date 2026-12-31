@@ -1,0 +1,314 @@
+:root {
+  --wx: #07c160;
+  --wx-hover: #06ad56;
+  --text: #1f2329;
+  --text-2: #646a73;
+  --text-3: #8f959e;
+  --line: #dee0e3;
+  --line-soft: #eff0f1;
+  --bg: #f5f6f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pay-page {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 0 12px;
+}
+
+.pay-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pay-section {
+  padding: 20px 24px;
+}
+
+.pay-section + .pay-section {
+  border-top: 1px solid var(--line-soft);
+}
+
+.pay-label {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.pay-amount {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.pay-amount small {
+  margin-right: 2px;
+  font-size: 18px;
+}
+
+.pay-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pay-method img {
+  width: 20px;
+  height: 20px;
+}
+
+.pay-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pay-qr-box {
+  --qr-size: 200px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.pay-qr-box[data-size='sm'] {
+  --qr-size: 160px;
+}
+
+.pay-qr-box #qrcode,
+.pay-qr-box #qrcode canvas,
+.pay-qr-box #qrcode img {
+  display: block;
+  width: var(--qr-size);
+  height: var(--qr-size);
+}
+
+.pay-hint {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+.pay-steps {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.pay-steps li + li {
+  margin-top: 4px;
+}
+
+.pay-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pay-actions-2 {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+}
+
+.pay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pay-btn:hover {
+  background: #f8f9fa;
+}
+
+.pay-btn-primary {
+  border-color: var(--wx);
+  background: var(--wx);
+  color: #fff;
+}
+
+.pay-btn-primary:hover {
+  border-color: var(--wx-hover);
+  background: var(--wx-hover);
+}
+
+.pay-btn:focus-visible {
+  outline: 2px solid var(--wx);
+  outline-offset: 2px;
+}
+
+/* 手机页的二维码是备用方式，默认收起 */
+.pay-alt {
+  margin-top: 16px;
+}
+
+.pay-alt summary {
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pay-alt .pay-qr {
+  padding-top: 14px;
+}
+
+.pay-text-btn {
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: #3370ff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pay-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.pay-status::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--line);
+  border-top-color: var(--text-3);
+  border-radius: 50%;
+  animation: pay-spin 0.9s linear infinite;
+}
+
+@keyframes pay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pay-info {
+  margin: 0;
+}
+
+.pay-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.pay-info div + div {
+  margin-top: 6px;
+}
+
+.pay-info dt {
+  flex-shrink: 0;
+  color: var(--text-2);
+}
+
+.pay-info dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* 复制失败时露出链接，供手动复制 */
+.pay-link-input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f8f9fa;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+}
+
+/* 结果页与提示页：标题 + 说明 */
+.pay-message {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+/* 跳转过渡页里自动提交的表单只是载体，不显示 */
+.pay-page ~ form {
+  display: none;
+}
+
+.pay-message .pay-status {
+  margin-top: 0;
+  font-size: 14px;
+}
+
+.pay-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pay-desc {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .pay-page {
+    margin: 12px auto;
+  }
+
+  .pay-section {
+    padding: 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-status::before {
+    animation: none;
+  }
+}
