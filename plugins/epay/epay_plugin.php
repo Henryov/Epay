@@ -61,7 +61,8 @@ class epay_plugin
 			return ['type'=>'jump','url'=>$jump_url];
 		}else{
 			$html_text = $epay->pagePay($parameter, '正在跳转');
-			return ['type'=>'html','data'=>$html_text];
+			// 套用统一的跳转过渡页，等待上游响应期间不显示裸表单
+			return ['type'=>'html','data'=>$html_text,'submit'=>true];
 		}
 
 		}
